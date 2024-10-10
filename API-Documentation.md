@@ -86,6 +86,17 @@ Write Vector3 to the buffer.
 
 `vector3` - The vector3 to write.
 
+## Player
+A player that is connected to the session. Inherits from [UnityEngine.MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
+
+### Fields
+`public GameObject player;` - The root of the player model.
+
+### Properties
+`public ulong SteamID { get; internal set; }` - Steam ID of the player.
+`public string PlayerName { get; }` - The Steam name of the player.
+`public Vector3 HeadPos { get; }` - The player's head position.
+
 ## WreckMPGlobals
 Set of global fields and properties.
 
