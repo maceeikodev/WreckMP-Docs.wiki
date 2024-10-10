@@ -37,6 +37,7 @@ public class ExampleClass
         });
     }
 
+    // This method is called from mod class to send example event
     public void SendEvent()
     {
         exampleEvent.SendEmpty();
@@ -84,6 +85,7 @@ public class ExampleClass
         // Do something...
     }
 
+    // This method is called from mod class to send example event
     public void SendEvent()
     {
         // Is it recommended to make this a public static get-only property in your mod class for ease of use
