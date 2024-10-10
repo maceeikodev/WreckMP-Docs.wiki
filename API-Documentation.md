@@ -55,16 +55,6 @@ Request a data writer.
 
 **Returns:** An object used to write data to the event body.
 
-## GameEventWriter
-An object used to write data to the event body. Inherits from [System.IO.BinaryWriter](https://learn.microsoft.com/en-us/dotnet/api/system.io.binarywriter?view=net-8.0).
-### Methods
-```cs
-public void Write(Vector3 vector3);
-```
-Write Vector3 to the buffer.
-
-`vector3` - The vector3 to write.
-
 ## GameEventReader
 An object used to read data from the event body. Inherits from [System.IO.BinaryReader](https://learn.microsoft.com/en-us/dotnet/api/system.io.binaryreader?view=net-8.0).
 ### Fields
@@ -85,3 +75,32 @@ public int UnreadLength();
 Calculates the unread bytes in the stream.
 
 **Returns:** Total bytes that haven't been read yet.
+
+## GameEventWriter
+An object used to write data to the event body. Inherits from [System.IO.BinaryWriter](https://learn.microsoft.com/en-us/dotnet/api/system.io.binarywriter?view=net-8.0).
+### Methods
+```cs
+public void Write(Vector3 vector3);
+```
+Write Vector3 to the buffer.
+
+`vector3` - The vector3 to write.
+
+## WreckMPGlobals
+Set of global fields and properties.
+
+### Fields
+`public static Action<ulong> OnMemberJoin;` - Invoked when a user establishes connection.
+
+`public static List<Action<ulong>> OnMemberReady;` - Invoked when a user finishes loading game and WreckMP.
+
+`public static Action<ulong> OnMemberExit;` - Invoked when a user leaves the session.
+
+### Properties
+`public static bool IsHost { get; }` - Specifies whether the local player is the host of the session.
+
+`public static ulong HostID { get; }` - Get the Steam ID of the session host.
+
+`public static ulong UserID { get; }` - Get the Steam ID of the local player.
+
+`public static Dictionary<ulong, Player> Players { get; }` - Get all players by their Steam ID.
