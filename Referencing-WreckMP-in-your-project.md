@@ -45,7 +45,7 @@ public class ExampleClass
 }
 ```
 
-### Example of a class supporting both singleplayer and mutliplayer
+### Example of the same class supporting both singleplayer and mutliplayer
 This class will perform different actions depending on whether WreckMP is installed or not, and will continue to function normally if WreckMP is not present.
 ```cs
 using System;
