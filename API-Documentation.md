@@ -27,5 +27,7 @@ Creates an instance of GameEvent.
 public GameEvent(string name, Action<GameEventReader> callback, GameScene targetScene = GameScene.GAME);
 ```
 `name` - Unique name of the event that will be used for identification.
+
 `callback` - An action to call when the event is received via network.
+
 `targetScene` - Target scene to receive the event in. If it's received when different scene is loaded, the callback won't be called.
