@@ -54,3 +54,34 @@ public GameEventWriter Writer();
 Request a data writer.
 
 **Returns:** An object used to write data to the event body.
+
+## GameEventWriter
+An object used to write data to the event body. Inherits from [System.IO.BinaryWriter](https://learn.microsoft.com/en-us/dotnet/api/system.io.binarywriter?view=net-8.0).
+### Methods
+```cs
+public void Write(Vector3 vector3);
+```
+Write Vector3 to the buffer.
+
+`vector3` - The vector3 to write.
+
+## GameEventReader
+An object used to read data from the event body. Inherits from [System.IO.BinaryReader](https://learn.microsoft.com/en-us/dotnet/api/system.io.binaryreader?view=net-8.0).
+### Fields
+`public ulong sender;` - Steam ID of the sender.
+### Properties
+`public int Length { get; }` - The total length of the data in bytes.
+### Methods
+```cs
+public Vector3 ReadVector3();
+```
+Read Vector3 from the current stream position.
+
+**Returns:** The parsed Vector3.
+
+```cs
+public int UnreadLength();
+```
+Calculates the unread bytes in the stream.
+
+**Returns:** Total bytes that haven't been read yet.
