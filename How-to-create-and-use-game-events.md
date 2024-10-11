@@ -1,0 +1,112 @@
+# Introduction
+
+The core of multiplayer is, you guessed it, networking! You've probably heard the term "sync something", but what does it really mean to sync something? Sync is short form of "synchronization", so basically syncing something means sending data to synchronize the game for all players in the session. 
+
+But now arises the question, how does one do that? Imagine a simple scenario, with Alice and Bob. 
+- They are playing WreckMP together and both of them are looking at a red cube. 
+- Now, Alice presses a key on her keyboard, which causes the cube to turn green. (Unpredictable change in the environment - has to be synced) 
+- This is an unpredictable change, therefore Bob's game has no idea that Alice turned the cube green, and still displays the cube red on Bob's screen. (Usually referred to as desync)
+- Alice's game now has to tell Bob's game that the cube changed color. (A network event is sent from Alice to Bob)
+- Bob's game understands what Alice's game is saying and changes the cube color to green. (Successful sync)
+
+What you've just read was a simple example of what is a sync good for. In case you're still confused about when is a sync needed, remember this: **Unpredictable changes in the environment are the only thing that has to be synced through network events.** So now that you've got a basic understanding about syncing and network events, let's take a look on how to do this in WreckMP.
+
+# Implementation
+## Creating a game event
+
+Network events in WreckMP are handled with [GameEvent](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent). Simply create an instance of [GameEvent](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent) and your new event is ready to be sent and received. It is recommended to construct all game events you will need at the game load, to minimize problems.
+
+```cs
+GameEvent exampleEvent;
+exampleEvent = new GameEvent("UniqueNameOfTheEvent", ExampleEventCallback);
+
+void ExampleEventCallback(GameEventReader packet)
+{
+    // Invoked when the event is received from one of the players that are in the session
+}
+```
+
+## Sending a game event
+
+There are 2 ways to send a game event. You can either send an empty game event, which means when you receive it you won't have any information to read, or you can send game event with whatever values you want using [GameEventWriter](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter) and you can read them when you receive the event. Regardless of which method you choose, you can also choose whether you will send the event to everyone or only a specific user, and whether you will send it via [TCP or UDP](https://www.geeksforgeeks.org/differences-between-tcp-and-udp/). 
+
+### Sending an empty game event:
+```cs
+GameEvent exampleEvent;
+exampleEvent.SendEmpty();
+```
+### Sending a game event with a Vector3, uint and float:
+```cs
+GameEvent exampleEvent;
+
+// GameEventWriter inherits IDisposable, so it is recommended to use with the "using" keyword
+using GameEventWriter writer = exampleEvent.Writer();
+writer.Write(new Vector3(69f, 4f, 20f));
+writer.Write(123456u);
+writer.Write(3.14159f);
+exampleEvent.Send(writer);
+```
+### Sending a game event with a float to a user of Steam ID 1234567890:
+```cs
+GameEvent exampleEvent;
+
+using GameEventWriter writer = exampleEvent.Writer();
+writer.Write(3.14159f);
+exampleEvent.Send(writer, 1234567890uL); // Steam IDs are stored as ulong
+```
+### Sending a game event with a lot of data via unsafe UDP:
+```cs
+GameEvent exampleEvent;
+byte[] bigBuffer;
+
+using GameEventWriter writer = exampleEvent.Writer();
+writer.Write(bigBuffer, 0, bigBuffer.Length);
+exampleEvent.Send(writer, 0, false);
+```
+See the documentation for [GameEvent class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent).
+
+## Receiving a game event
+
+When WreckMP detects that your event has been received, the callback provided in the event constructor will be invoked. An instance of [GameEventReader](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventreader) will be provided in the callback arguments, which you can use to read the data that you've written to the event before sending.
+
+**!!! Important !!!** - Since [GameEventReader](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventreader) and [GameEventWriter](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter) are binary serializers, they don't provide information about what type of data are they holding or in what format was the data serialized. They only store the raw byte representation of the values that you have written to them. Therefore, when reading the data you have to **read in the same order and data types as you write**. Failing to comply will result in incorrect values and/or out of range exceptions.
+
+### Incorrect reading of game event data
+```cs
+GameEvent exampleEvent;
+
+void SendExampleEvent(byte index, float value)
+{
+    using GameEventWriter writer = exampleEvent.Writer();
+    writer.Write(index);
+    writer.Write(value);
+    exampleEvent.Send(writer);
+}
+
+void ExampleEventCallback(GameEventReader packet)
+{
+    // Order of reading not matching order of writing
+    float value = packet.ReadSingle();
+    int index = packet.ReadInt32(); // Incorrect data type - byte has been written, but int is read
+}
+```
+### Correct reading of game event data
+```cs
+GameEvent exampleEvent;
+
+void SendExampleEvent(byte index, float value)
+{
+    using GameEventWriter writer = exampleEvent.Writer();
+    writer.Write(index);
+    writer.Write(value);
+    exampleEvent.Send(writer);
+}
+
+void ExampleEventCallback(GameEventReader packet)
+{
+    // Order of reading is the same as order of writing
+    int index = packet.ReadByte(); // Correct data type is read
+    float value = packet.ReadSingle();
+}
+```
+See the documentation for [GameEventReader class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventreader) and [GameEventWriter class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter).
