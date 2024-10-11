@@ -86,6 +86,46 @@ Write Vector3 to the buffer.
 
 `vector3` - The vector3 to write.
 
+## NetRigidbodyManager
+Rigidbody manager required to sync your rigidbodies.
+
+### Static methods
+```cs
+public static OwnedRigidbody AddRigidbody(Rigidbody rb, int hash);
+```
+Register a rigidbody. Do NOT register rigidbodies created in PreLoad / OnLoad / PostLoad! They are registered automatically.
+
+`rb` - The rigidbody to register.
+
+`hash` - Unique hash to identify the rigibody.
+
+**Returns:** The newly created and registered OwnedRigidbody object.
+```cs
+public static OwnedRigidbody GetOwnedRigidbody(int hash);
+```
+Get OwnedRigidbody by its hash.
+
+`hash` - The hash of the requested rigidbody.
+
+**Returns:** The requested OwnedRigidbody, if found, otherwise null.
+```cs
+public static int GetRigidbodyHash(Rigidbody rb);
+```
+Get a hash of a rigidbody.
+
+`rb` - The rigidbody to look for.
+
+**Returns:** The hash of the requested rigidbody, if found, otherwise 0.
+```cs
+public static void RequestOwnership(Rigidbody rigidbody);
+public static void RequestOwnership(OwnedRigidbody orb);
+```
+Set a rigidbody's owner to local player.
+
+`rigidbody` - The rigidbody to change owner of.
+
+`orb` - The OwnedRigidbody to change owner of.
+
 ## NetVehicle
 Class used to store a vehicle object whose physics and controls are synced.
 
@@ -157,6 +197,16 @@ Registers a vehicle.
 
 `netVeh` - The vehicle object to register.
 
+## OwnedRigidbody
+Helper class for a rigidbody with an owner.
+
+### Fields
+`public Transform transform;` - The transform of the rigidbody.
+
+### Properties
+`public ulong OwnerID { get; internal set; }` - The Steam ID of the rigidbody owner. The owner is overriding the rigidbody's properties for other players when they update.
+
+`public Rigidbody Rigidbody { get; }` - The rigidbody object.
 
 ## Player
 A player that is connected to the session. Inherits from [UnityEngine.MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
