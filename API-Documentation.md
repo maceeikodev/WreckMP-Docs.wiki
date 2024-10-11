@@ -126,6 +126,25 @@ Set a rigidbody's owner to local player.
 
 `orb` - The OwnedRigidbody to change owner of.
 
+## NetSleepingManager
+Sleeping manager required to create your own sleep triggers.
+
+### Static methods
+```cs
+public static void CreateSleepTrigger(bool makeCollider, GameObject gameObject, GameObject sleepTriggerObj, Vector3 pivotPos, Vector3 pivotRot);
+```
+Create a sleep trigger.
+
+`makeCollider` - If set to true, creates a trigger sphere collider of radius 0.4m on the sleepTriggerObj.
+
+`gameObject` - The root game object of the pickable bed, if it's able to be picked up, otherwise set to null.
+
+`sleepTriggerObj` - The pivot on which the sleep trigger will be created.
+
+`pivotPos` - Sleeping pose pivot position.
+
+`pivotRot` - Sleeping pose pivot euler angles.
+
 ## NetVehicle
 Class used to store a vehicle object whose physics and controls are synced.
 
