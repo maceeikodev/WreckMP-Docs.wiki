@@ -86,6 +86,70 @@ Write Vector3 to the buffer.
 
 `vector3` - The vector3 to write.
 
+## NetVehicle
+Class used to store a vehicle object whose physics and controls are synced.
+
+### Fields
+`public NetVehicleDriverPivots driverPivots;` - Class containing all pivot points for driver animation.
+
+### Properties
+`public AxisCarController AxisCarController { get; set; }` - Axis controller of the vehicle.
+
+`public ulong Driver { get; internal set; }` - Steam ID of the user who's overriding the controls. The controls aren't overriden if Driver is equal to 0 or WreckMPGlobals.UserID
+
+`public bool DriverSeatTaken { get; }` - Whether the driver seat is taken.
+
+`public Drivetrain Drivetrain { get; set; }` - Drivetrain of the vehicle.
+
+`public int Hash { get; internal set; }` - Unique hash of the vehicle used for identification.
+
+`public ulong Owner { get; internal set; }` - Steam ID of the vehicle's rigidbody's owner.
+
+`public Rigidbody Rigidbody { get; set; }` - Rigidbody of the vehicle.
+
+`public Transform Transform { get; set; }` - Root transform of the vehicle.
+
+### Constructors
+```cs
+public NetVehicle(Transform transform);
+```
+Creates an instance of NetVehicle class. This does NOT register the vehicle!
+
+`transform` - The root transform of the vehicle.
+
+### Methods
+```cs
+public Transform AddPassengerSeat(Vector3 triggerOffset, Vector3 headPivotOffset);
+```
+Adds a passenger seat to the vehicle.
+
+`triggerOffset` - Passenger seat offset from the root transform.
+
+`headPivotOffset` - Head offset of the passenger mode.
+
+**Returns:** Root transform of the newly created passenger seat.
+
+```cs
+public void SendEnterDrivingMode();
+```
+Make car controls update from local player for everyone else.
+
+```cs
+public void SendExitDrivingMode();
+```
+Stop controls from being updated from local player.
+
+## NetVehicleManager
+Vehicle manager required to register your NetVehicle.
+
+### Static methods
+```cs
+public static void RegisterNetVehicle(NetVehicle netVeh);
+```
+Registers a vehicle.
+
+`netVeh` - The vehicle object to register.
+
 ## Player
 A player that is connected to the session. Inherits from [UnityEngine.MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
 
@@ -94,7 +158,9 @@ A player that is connected to the session. Inherits from [UnityEngine.MonoBehavi
 
 ### Properties
 `public ulong SteamID { get; internal set; }` - Steam ID of the player.
+
 `public string PlayerName { get; }` - The Steam name of the player.
+
 `public Vector3 HeadPos { get; }` - The player's head position.
 
 ## WreckMPGlobals
