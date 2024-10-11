@@ -144,11 +144,19 @@ Vehicle manager required to register your NetVehicle.
 
 ### Static methods
 ```cs
+public static void CreateTowHookTrigger(GameObject pivot);
+```
+Create tow hook trigger on the specified pivot.
+
+`pivot` - The pivot to create tow hook on. The pivot's parent has to be the root vehicle transform, or other unique named object.
+
+```cs
 public static void RegisterNetVehicle(NetVehicle netVeh);
 ```
 Registers a vehicle.
 
 `netVeh` - The vehicle object to register.
+
 
 ## Player
 A player that is connected to the session. Inherits from [UnityEngine.MonoBehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
