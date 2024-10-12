@@ -110,3 +110,61 @@ void ExampleEventCallback(GameEventReader packet)
 }
 ```
 See the documentation for [GameEventReader class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventreader) and [GameEventWriter class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter).
+
+# Example
+This example shows how to sync a simple door that opens/closes on click:
+```cs
+using UnityEngine;
+
+class SimpleDoor : MonoBehaviour
+{
+    object updateDoorEvent;
+    string doorName;
+    bool WreckMPPresent, doorOpen;
+
+    void Start()
+    {
+        // Do something ...
+        if (WreckMPPresent) StartMP();
+    }
+
+    void StartMP()
+    {
+        // If you have multiple doors each door needs its own event with a UNIQUE name!
+        updateDoorEvent = new WreckMP.GameEvent($"ToggleSimpleDoor{doorName}", UpdateDoorCallback);
+    }
+
+    void Update()
+    {
+        bool clickedOnDoor;
+        // Do something ...
+        if (clickedOnDoor)
+        {
+            // Do not send event from ToggleDoor method
+            // so that when it's called from the event callback the event isn't looped
+            ToggleDoor(!doorOpen);
+            if (WreckMPPresent) SendEvent(); 
+        }
+    }
+
+    void ToggleDoor(bool open)
+    {
+        // Do something ...
+        doorOpen = open;
+    }
+
+    void SendEvent()
+    {
+        var updateDoorEvent = this.updateDoorEvent as WreckMP.GameEvent;
+        using var writer = updateDoorEvent.Writer();
+        writer.Write(doorOpen);
+        updateDoorEvent.Send(writer);
+    }
+
+    void UpdateDoorCallback(WreckMP.GameEventReader packet)
+    {
+        bool doorOpen = packet.ReadBoolean();
+        ToggleDoor(doorOpen);
+    }
+}
+```
