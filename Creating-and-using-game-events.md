@@ -121,7 +121,8 @@ class SimpleDoor : MonoBehaviour
 {
     object updateDoorEvent;
     string doorName;
-    bool WreckMPPresent, doorOpen;
+    bool WreckMPPresent = Environment.GetEnvironmentVariable("WreckMP-Present") != null;
+    bool doorOpen;
 
     void Start()
     {
