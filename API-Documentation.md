@@ -1,5 +1,17 @@
-All classes listed below are in **WreckMP.dll** and in the namespace **WreckMP**.
+# Table of contents
+All classes listed below are in **WreckMP.dll** and in the namespace **WreckMP**:
+- [GameEvent](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent)
+- [GameEventReader](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventreader)
+- [GameEventWriter](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter)
+- [NetRigidbodyManager](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netrigidbodymanager)
+- [NetSleepingManager](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netsleepingmanager)
+- [NetVehicle](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netvehicle)
+- [NetVehicleManager](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netvehiclemanager)
+- [OwnedRigidbody](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#ownedrigidbody)
+- [Player](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#player)
+- [WreckMPGlobals](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#wreckmpglobals)
 
+# Documentation
 ## GameEvent
 Core class for sending data between players.
 
