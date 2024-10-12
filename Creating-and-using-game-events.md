@@ -134,7 +134,7 @@ class SimpleDoor : MonoBehaviour
         // If you have multiple doors each door needs its own event with a UNIQUE name!
         updateDoorEvent = new WreckMP.GameEvent($"ToggleSimpleDoor{doorName}", UpdateDoorCallback);
         // This is explained on the next page
-        WreckMP.WreckMPGlobals.OnMemberReady.Add(InitialSync);
+        if (WreckMP.WreckMPGlobals.IsHost) WreckMP.WreckMPGlobals.OnMemberReady.Add(InitialSync);
     }
 
     // When a player joins, send them the state of the door to ensure complete sync
