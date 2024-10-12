@@ -25,6 +25,7 @@ void ExampleEventCallback(GameEventReader packet)
     // Invoked when the event is received from one of the players that are in the session
 }
 ```
+See the documentation for [GameEvent class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent).
 
 ## Sending a game event
 
