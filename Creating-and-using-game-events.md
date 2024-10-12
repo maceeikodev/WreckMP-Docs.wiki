@@ -132,6 +132,15 @@ class SimpleDoor : MonoBehaviour
     {
         // If you have multiple doors each door needs its own event with a UNIQUE name!
         updateDoorEvent = new WreckMP.GameEvent($"ToggleSimpleDoor{doorName}", UpdateDoorCallback);
+        // This is explained on the next page
+        WreckMP.WreckMPGlobals.OnMemberReady.Add(InitialSync);
+    }
+
+    // When a player joins, send them the state of the door to ensure complete sync
+    // This is explained on the next page
+    void InitialSync(ulong connectedPlayer)
+    {
+        SendEvent(connectedPlayer);
     }
 
     void Update()
@@ -153,12 +162,13 @@ class SimpleDoor : MonoBehaviour
         doorOpen = open;
     }
 
-    void SendEvent()
+    // Tip: Setting the Steam ID of the event target to 0 will work the same as omitting it; The event will be sent to everyone
+    void SendEvent(ulong target = 0)
     {
         var updateDoorEvent = this.updateDoorEvent as WreckMP.GameEvent;
         using var writer = updateDoorEvent.Writer();
         writer.Write(doorOpen);
-        updateDoorEvent.Send(writer);
+        updateDoorEvent.Send(writer, target);
     }
 
     void UpdateDoorCallback(WreckMP.GameEventReader packet)
