@@ -38,6 +38,43 @@ NetVehicleManager.CreateTowHookTrigger(towHook);
 ```
 See the documentation for [NetVehicleManager class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netvehiclemanager).
 ## Updating the vehicle driver
-Work in progress ...
+This step only applies for drivable vehicles. To allow players to control the vehicle, you need to define driver pivots first. The driver pivots are used for the driver IK animation, because they define where the player is holding the steering wheel, all 3 pedals and gearstick.
+```cs
+Transform vehicleTransform;
+NetVehicle vehicle;
+
+vehicle.driverPivots = new NetVehicleDriverPivots
+{
+    throttlePedal = vehicleTransform.Find("PLACEHOLDER"), // Pivot on throttle pedal [RIGHT LEG]
+    brakePedal = vehicleTransform.Find("PLACEHOLDER"), // Pivot on brake pedal [LEFT LEG]
+    clutchPedal = vehicleTransform.Find("PLACEHOLDER"), // Pivot on clutch pedal (if you have automatic, put same as brake pedal) [LEFT LEG WHEN CLUTCH IS PRESSED]
+    steeringWheel = vehicleTransform.Find("PLACEHOLDER"), // Pivot on steering wheel [LEFT ARM]
+    gearStick = vehicleTransform.Find("PLACEHOLDER"), // Pivot on gear stick [RIGHT ARM]
+    driverParent = vehicleTransform.Find("PLACEHOLDER") // Pivot for whole body position
+};
+```
+Once you've got that covered, you need to let WreckMP know when the driver changes. You can do that easily by calling `SendEnterDrivingMode` and `SendExitDrivingMode` from your driving mode script:
+
+**TIP:** You might want to edit your driving mode script to watch for the `DriverSeatTaken` bool, so that nobody can enter driving mode when someone else is driving!
+```cs
+NetVehicle vehicle;
+bool inDrivingMode = false;
+
+void Update()
+{
+    // If local player is driver then he can leave, OR if he isn't and the seat is NOT taken, then he can enter
+    bool canToggleDrivingMode = inDrivingMode || !vehicle.DriverSeatTaken;
+    bool pressedEnter;
+    bool inTrigger;
+    // Do something ...
+    if (inTrigger && pressedEnter && canToggleDrivingMode)
+    {
+        inDrivingMode = !inDrivingMode;
+        if (inDrivingMode) vehicle.SendEnterDrivingMode();
+        else vehicle.SendExitDrivingMode();
+    }
+}
+```
+See the documentation for [NetVehicle class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netvehicle).
 # Example
 Registering simple drivable
