@@ -15,38 +15,7 @@ Why is it less convenient to allow use in singleplayer? When you reference Wreck
 3. Define a variable of a WreckMP type in your classes
 4. Using lambda methods referencing WreckMP
 
-### Example of a class for a multiplayer-only mod
-This class will throw missing references error if WreckMP is not installed.
-```cs
-using System;
-using WreckMP; // This is basically saying WreckMP is mandatory
-
-public class ExampleClass 
-{
-    GameEvent exampleEvent; // Using WreckMP type in class definition
-    
-    // This constructor is called from mod class
-    public ExampleClass()
-    {
-        // Referencing WreckMP in a method invoked without knowing if WreckMP is loaded
-        // Using lambda that's referencing WreckMP
-        exampleEvent = new GameEvent("ExampleEvent", packet => 
-        {
-            bool isHost = WreckMPGlobals.IsHost;
-            // Do something...
-        });
-    }
-
-    // This method is called from mod class to send example event
-    public void SendEvent()
-    {
-        exampleEvent.SendEmpty();
-    }
-}
-```
-
-### Example of the same class supporting both singleplayer and mutliplayer
-This class will perform different actions depending on whether WreckMP is installed or not, and will continue to function normally if WreckMP is not present.
+This class will perform different actions depending on whether WreckMP is installed or not, and will continue to function normally if WreckMP is not present. If you are making a multiplayer-only mod, reference WreckMP just like you would any other required reference.
 ```cs
 using System;
 // No "using WreckMP"
