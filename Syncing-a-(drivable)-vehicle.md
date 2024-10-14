@@ -77,4 +77,75 @@ void Update()
 ```
 See the documentation for [NetVehicle class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netvehicle).
 # Example
-Registering simple drivable
+This example shows how to register a simple drivable:
+```cs
+void LoadVehicle(GameObject vehicle)
+{
+    // Do something ...
+    if (Environment.GetEnvironmentVariable("WreckMP-Present") != null) LoadVehicle_MP(vehicle);
+}
+
+void LoadVehicle_MP(GameObject vehicle)
+{
+    WreckMP.NetVehicle netVeh = new WreckMP.NetVehicle(vehicle.transform);
+    
+    netVeh.AddPassengerSeat(new Vector3(/* PLACEHOLDER */), Vector3.zero);
+
+    // Pivots created in prefab
+    WreckMP.NetVehicleManager.CreateTowHookTrigger(vehicle.transform.Find("HookFront"));
+    WreckMP.NetVehicleManager.CreateTowHookTrigger(vehicle.transform.Find("HookRear"));
+
+    netVeh.driverPivots = new NetVehicleDriverPivots
+    {
+        throttlePedal = vehicleTransform.Find("PLACEHOLDER"), // Pivot on throttle pedal
+        brakePedal = vehicleTransform.Find("PLACEHOLDER"), // Pivot on brake pedal
+        clutchPedal = vehicleTransform.Find("PLACEHOLDER"), // Pivot on clutch pedal
+        steeringWheel = vehicleTransform.Find("PLACEHOLDER"), // Pivot on steering wheel
+        gearStick = vehicleTransform.Find("PLACEHOLDER"), // Pivot on gear stick
+        driverParent = vehicleTransform.Find("PLACEHOLDER") // Pivot for whole body position
+    };
+
+    vehicle.transform.Find("PLACEHOLDER").GetComponent<DrivingMode>().netVehicle = netVeh;
+
+    WreckMP.NetVehicleManager.RegisterVehicle(netVeh);
+}
+
+...
+
+class DrivingMode : MonoBehaviour
+{
+    object netVehicle;
+    bool inDrivingMode = false;
+    bool driverSeatTaken = false;
+    bool wreckMP_present = Environment.GetEnvironmentVariable("WreckMP-Present") != null;
+
+    void Update()
+    {
+        if (wreckMP_present) SetDriverSeatTaken();
+
+        // If local player is driver then he can leave, OR if he isn't and the seat is NOT taken, then he can enter
+        bool canToggleDrivingMode = inDrivingMode || !driverSeatTaken;
+        bool pressedEnter;
+        bool inTrigger;
+        // Do something ...
+        if (inTrigger && pressedEnter && canToggleDrivingMode)
+        {
+            inDrivingMode = !inDrivingMode;
+            if (wreckMP_present) UpdatedDrivingMode_MP();
+        }
+    }
+
+    void SetDriverSeatTaken()
+    {
+        driverSeatTaken = (vehicle as WreckMP.NetVehicle).DriverSeatTaken;
+    }
+
+    void UpdatedDrivingMode_MP()
+    {
+        WreckMP.NetVehicle vehicle = this.vehicle as WreckMP.NetVehicle;
+
+        if (inDrivingMode) vehicle.SendEnterDrivingMode();
+        else vehicle.SendExitDrivingMode();
+    }
+}
+```
