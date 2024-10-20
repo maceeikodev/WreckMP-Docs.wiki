@@ -13,4 +13,4 @@ On this repository you can find everything needed to understand how to sync your
 ## Development
 7. [API Documentation](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation)
 8. [Testing your multiplayer mods alone](https://github.com/maceeikodev/WreckMP-Docs/wiki/Testing-your-multiplayer-mods-alone)
-9. [Example mod](https://github.com/maceeikodev/WreckMP-Docs) (still in dev...)
+9. [Example mod](https://github.com/maceeikodev/WreckMP-Docs)
