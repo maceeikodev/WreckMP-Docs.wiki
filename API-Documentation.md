@@ -262,6 +262,8 @@ Set of global fields and properties.
 
 `public static Action<ulong> OnMemberExit;` - Invoked when a user leaves the session.
 
+`public static Action<GameObject> OnPlayerModelCreated;` - Invoked when a player model is created.
+
 ### Properties
 `public static bool IsHost { get; }` - Specifies whether the local player is the host of the session.
 
