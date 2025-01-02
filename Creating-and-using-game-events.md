@@ -173,8 +173,9 @@ class SimpleDoor : MonoBehaviour
         updateDoorEvent.Send(writer, target);
     }
 
-    void UpdateDoorCallback(WreckMP.GameEventReader packet)
+    void UpdateDoorCallback(object _packet)
     {
+        WreckMP.GameEventReader packet = _packet as WreckMP.GameEventReader;
         bool doorOpen = packet.ReadBoolean();
         ToggleDoor(doorOpen);
     }
