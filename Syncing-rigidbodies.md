@@ -95,8 +95,9 @@ public class CubeSpawner : MonoBehaviour
         spawnCubeEvent.Send(writer, target);
     }
 
-    void SpawnCubeCallback(WreckMP.GameEventReader packet)
+    void SpawnCubeCallback(object _packet)
     {
+        WreckMP.GameEventReader packet = _packet as WreckMP.GameEventReader;
         int amount = packet.ReadInt32();
         for (int i = 0; i < amount; i++)
         {
