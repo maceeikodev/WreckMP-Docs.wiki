@@ -10,10 +10,11 @@ Before you can start syncing your mod, you need to reference WreckMP in your mod
 When you're syncing your mod, depending on the implementation it can either work only with WreckMP installed, or both in singleplayer and multiplayer sessions. The later is slightly less convenient to implement, but is preferred unless you're making some special multiplayer-only mod.
 
 Why is it less convenient to allow use in singleplayer? When you reference WreckMP in your project, and it's not present on runtime (such as when using synced mod without WreckMP installed), it doesn't throw an error and continues to work fine as long as you don't do one of the following things:
-1. Use `using WreckMP;` at the top of your files
-2. Call a method/constructor referencing WreckMP
-3. Define a variable of a WreckMP type in your classes
+1. Using `using WreckMP;` at the top of your files
+2. Calling a method/constructor referencing WreckMP
+3. Defining a variable of a WreckMP type in your classes
 4. Using lambda methods referencing WreckMP
+5. Defining a method with WreckMP types in the parameters
 
 This class will perform different actions depending on whether WreckMP is installed or not, and will continue to function normally if WreckMP is not present. If you are making a multiplayer-only mod, reference WreckMP just like you would any other required reference.
 ```cs
@@ -47,9 +48,11 @@ public class ExampleClass
         exampleEvent = new WreckMP.GameEvent("ExampleEvent", ExampleEventCallback);
     }
 
-    // Strange enough using WreckMP types in function parameters doesn't throw an error even if its loaded with WreckMP.dll missing
-    void ExampleEventCallback(WreckMP.GameEventReader packet)
+    // Using WreckMP type in parameters won't stop the mod from loading, 
+    // but will cause some sneaky errors on runtime and it could fail to instantiate the class properly
+    void ExampleEventCallback(object _packet)
     {
+        WreckMP.GameEventReader packet = _packet as WreckMP.GameEventReader;
         bool isHost = WreckMP.WreckMPGlobals.IsHost;
         // Do something...
     }
