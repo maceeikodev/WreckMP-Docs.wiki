@@ -42,7 +42,7 @@ void SendInitialSync(ulong newPlayer)
 {
     using var writer = exampleEvent.Writer();
     // Write something ...
-    exampleEvent.Send(writer, newPlayer);
+    writer.Send(newPlayer);
 }
 ```
 See the documentation for [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#wreckmpglobals).
