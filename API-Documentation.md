@@ -36,7 +36,7 @@ Creates an instance of GameEvent.
 
 ### Methods
 ```cs
-public void Send(GameEventWriter data, ulong target = 0, bool safe = true);
+public void Send(GameEventWriter data, ulong target = 0, bool safe = false);
 ```
 Send the game event.
 
@@ -44,16 +44,16 @@ Send the game event.
 
 `target` - Steam ID of the event recipient. Setting this to 0 will send the event to all connected players.
 
-`safe` - True means use TCP (safe but slower), false means use UDP (unsafe but faster)
+`safe` - True means use TCP (safe but slower), false means use UDP (unsafe but faster, max packet size is 1024 bytes!!)
 
 ```cs
-public void SendEmpty(ulong target = 0, bool safe = true);
+public void SendEmpty(ulong target = 0, bool safe = false);
 ```
 Send the game event with no data.
 
 `target` - Steam ID of the event recipient. Setting this to 0 will send the event to all connected players.
 
-`safe` - True means use TCP (safe but slower), false means use UDP (unsafe but faster)
+`safe` - True means use TCP (safe but slower), false means use UDP (unsafe but faster, max packet size is 1024 bytes!!)
 
 ```cs
 public void Unregister();
@@ -97,6 +97,15 @@ public void Write(Vector3 vector3);
 Write Vector3 to the buffer.
 
 `vector3` - The vector3 to write.
+
+```cs
+public void Send(ulong target = 0, bool safe = false);
+```
+Send the packet with current data. Equivalent to GameEvent.Send(this, target, safe);
+
+`target` - Steam ID of the event recipient. Setting this to 0 will send the event to all connected players.
+
+`safe` - True means use TCP (safe but slower), false means use UDP (unsafe but faster, max packet size is 1024 bytes!!)
 
 ## NetRigidbodyManager
 Rigidbody manager required to sync your rigidbodies.
