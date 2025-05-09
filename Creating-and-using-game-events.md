@@ -45,7 +45,7 @@ using GameEventWriter writer = exampleEvent.Writer();
 writer.Write(new Vector3(69f, 4f, 20f));
 writer.Write(123456u);
 writer.Write(3.14159f);
-exampleEvent.Send(writer);
+writer.Send();
 ```
 ### Sending a game event with a float to a user of Steam ID 1234567890:
 ```cs
@@ -53,16 +53,16 @@ GameEvent exampleEvent;
 
 using GameEventWriter writer = exampleEvent.Writer();
 writer.Write(3.14159f);
-exampleEvent.Send(writer, 1234567890uL); // Steam IDs are stored as ulong
+writer.Send(1234567890uL); // Steam IDs are stored as ulong
 ```
-### Sending a game event with a lot of data via unsafe UDP:
+### Sending a game event with a lot of data via safe TCP:
 ```cs
 GameEvent exampleEvent;
 byte[] bigBuffer;
 
 using GameEventWriter writer = exampleEvent.Writer();
 writer.Write(bigBuffer, 0, bigBuffer.Length);
-exampleEvent.Send(writer, 0, false);
+writer.Send(0, true);
 ```
 See the documentation for [GameEvent class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent).
 
@@ -170,7 +170,7 @@ class SimpleDoor : MonoBehaviour
         var updateDoorEvent = this.updateDoorEvent as WreckMP.GameEvent;
         using var writer = updateDoorEvent.Writer();
         writer.Write(doorOpen);
-        updateDoorEvent.Send(writer, target);
+        writer.Send(target);
     }
 
     void UpdateDoorCallback(object _packet)
