@@ -29,7 +29,7 @@ See the documentation for [GameEvent class](https://github.com/maceeikodev/Wreck
 
 ## Sending a game event
 
-There are 2 ways to send a game event. You can either send an empty game event, which means when you receive it you won't have any information to read, or you can send game event with whatever values you want using [GameEventWriter](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter) and you can read them when you receive the event. Regardless of which method you choose, you can also choose whether you will send the event to everyone or only a specific user, and whether you will send it via [TCP or UDP](https://www.geeksforgeeks.org/differences-between-tcp-and-udp/). 
+There are 2 ways to send a game event. You can either send an empty game event, which means when you receive it you won't have any information to read, or you can send game event with whatever values you want using [GameEventWriter](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameeventwriter) and you can read them when you receive the event. Regardless of which method you choose, you can also choose whether you will send the event to everyone or only a specific user, and whether you will send it via [TCP or UDP](https://www.geeksforgeeks.org/differences-between-tcp-and-udp/). For general updates you should keep it on UDP as default, but be careful that UDP packet cannot be bigger than 1024 bytes. For big packets that need to be sent e.g. on the game start, use TCP.
 
 ### Sending an empty game event:
 ```cs
