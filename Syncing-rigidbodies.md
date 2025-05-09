@@ -92,7 +92,7 @@ public class CubeSpawner : MonoBehaviour
         var spawnCubeEvent = this.spawnCubeEvent as WreckMP.GameEvent;
         using var writer = spawnCubeEvent.Writer();
         writer.Write(cubeCount); // Useful for initial sync
-        spawnCubeEvent.Send(writer, target);
+        writer.Send(target);
     }
 
     void SpawnCubeCallback(object _packet)
