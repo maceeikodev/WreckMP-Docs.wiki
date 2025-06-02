@@ -1,3 +1,15 @@
+# New API
+## Reference WreckAPI
+Before you can start syncing your mod, you need to reference WreckAPI in your mod project. In order to do that, follow these steps:
+1. Download the latest release of [WreckAPI](https://github.com/maceeikodev/WreckMP_Ref)
+2. In Visual studio, open your project and go to the **Solution browser** window
+2. Right click **References** and select **Add reference**
+4. Open **WreckMP_Ref.dll** and click **OK**
+
+**WreckMP_Ref.dll** is a mod reference, and will be always present, even in singleplayer, so you can freely reference it without worrying, unlike the Legacy API.
+
+# Legacy API (not recommended)
+
 ## Reference WreckMP.dll
 Before you can start syncing your mod, you need to reference WreckMP in your mod project. In order to do that, follow these steps:
 1. Download the latest **Manual WreckMP update package** from [WreckMP Nexusmods page](https://www.nexusmods.com/mysummercar/mods/5271?tab=files)
