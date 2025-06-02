@@ -1,3 +1,6 @@
+# Disclaimer
+This API is deprecated. Use [the new API](https://github.com/maceeikodev/WreckMP_Ref/wiki) instead.
+
 # Table of contents
 All classes listed below are in **WreckMP.dll** and in the namespace **WreckMP**:
 - [GameEvent](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#gameevent)
