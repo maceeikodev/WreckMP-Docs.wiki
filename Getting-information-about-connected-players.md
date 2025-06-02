@@ -7,23 +7,31 @@ Often when syncing features of your mod you will need to implement **an initial 
 - On member join - invoked for everyone immediately when a connection is established with a new user
 - On member ready - invoked for everyone when the new user finishes loading game and mods (you want to do the initial sync here)
 - On member exit - invoked for everyone when a user leaves the session
+
+There is also a special 4th event, which is fired when a player's model is created, so you can e.g. add custom cosmetics:
+- On player model created
 ```cs
-WreckMPGlobals.OnMemberJoin += user =>
+WreckMPGlobals.OnMemberJoin(user =>
 {
     ModConsole.Log($"User of ID {user} has just established connection!");
-};
+});
 
-WreckMPGlobals.OnMemberReady.Add(user =>
+WreckMPGlobals.OnMemberReady(user =>
 {
     ModConsole.Log($"User of ID {user} has just loaded game & mods and is ready to receive initial sync!");
 });
 
-WreckMPGlobals.OnMemberExit += user =>
+WreckMPGlobals.OnPlayerModelCreated(gameObject =>
+{
+    ModConsole.Log($"Player model {gameObject.name} has just been created!");
+});
+
+WreckMPGlobals.OnMemberExit(user =>
 {
     ModConsole.Log($"User of ID {user} has left the session!");
-};
+});
 ```
-See the documentation for [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#wreckmpglobals).
+See the documentation for [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP_Ref/wiki/wreckmpglobals).
 
 ## Performing host-only operations
 Knowing how to perform operations only if the local user is (not) a host is important too. For example, making everyone send initial sync is useless, because if there are 5 players in the lobby, then the new player will receive the initial sync 5 times. Thus, sending initial sync only as the host optimizes both the network and loading process.
@@ -34,7 +42,7 @@ void Start()
 {
     if (WreckMPGlobals.IsHost)
     {
-        WreckMPGlobals.OnMemberReady.Add(SendInitialSync);
+        WreckMPGlobals.OnMemberReady(SendInitialSync);
     }
 }
 
@@ -45,21 +53,47 @@ void SendInitialSync(ulong newPlayer)
     writer.Send(newPlayer);
 }
 ```
-See the documentation for [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#wreckmpglobals).
+See the documentation for [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP_Ref/wiki/wreckmpglobals).
 
 ## Getting information about connected players
-You can also find player dictionary in [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#wreckmpglobals). Since it is a dictionary, you can get [Player objects](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#player) directly by a Steam ID. It is useful if you need information about some player, such as their position or displayed name.
+You can also find player dictionary in [WreckMPGlobals class](https://github.com/maceeikodev/WreckMP_Ref/wiki/wreckmpglobals). Since it is a dictionary, you can get [Player objects](https://github.com/maceeikodev/WreckMP_Ref/wiki/player) directly by a Steam ID. It is useful if you need information about some player, such as their position or displayed name.
 ```cs
 void TeleportObjectToPlayer(Transform obj, ulong playerId)
 {
     Player player = WreckMPGlobals.Players[playerId];
-    obj.position = player.player.transform.position;
+    obj.position = player.PlayerModel.transform.position;
     ModConsole.Log($"Teleported {obj.name} to {player.PlayerName}!");
 }
 ```
-See the documentation for [Player class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#player).
+See the documentation for [Player class](https://github.com/maceeikodev/WreckMP_Ref/wiki/player).
 
-# Example
+# New API example
+This example shows how to create an MSCLoader command that displays position of all players in the session:
+```cs
+using MSCLoader;
+using WreckAPI;
+
+public class ShowPlayersCommand : ConsoleCommand
+{
+    public override string Name => "getallplayers";
+
+    public override void Run(string[] args)
+    {
+        if (!WreckMPGlobals.IsMultiplayerSession)
+        {
+            ModConsole.Log("You are in singleplayer!");
+            return;
+        }
+        
+        foreach (var player in WreckMPGlobals.Players)
+        {
+            ModConsole.Log($"{player.Value.PlayerName} is at {player.Value.PlayerModel.transform.position}");
+        }
+    }
+}
+```
+
+# Legacy API example (not recommended)
 This example shows how to create an MSCLoader command that displays position of all players in the session:
 ```cs
 using MSCLoader;
