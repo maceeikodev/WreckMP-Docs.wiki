@@ -7,5 +7,6 @@
 ### [Adding custom sleep points](https://github.com/maceeikodev/WreckMP-Docs/wiki/Adding-custom-sleep-points)
 ### [Syncing a (drivable) vehicle](https://github.com/maceeikodev/WreckMP-Docs/wiki/Syncing-a-(drivable)-vehicle)
 # Development
-### [API Documentation](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation)
+### [API Documentation](https://github.com/maceeikodev/WreckMP_Ref/wiki)
 ### [Testing your multiplayer mods alone](https://github.com/maceeikodev/WreckMP-Docs/wiki/Testing-your-multiplayer-mods-alone)
+### [Example mod](https://github.com/maceeikodev/WreckMP-Docs)
