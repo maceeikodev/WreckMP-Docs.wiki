@@ -11,26 +11,92 @@ int n;
 for (int i = 0; i < n; i++)
 {
     GameObject newObj = GameObject.Instantiate(prefab);
-    NetRigidbodyManager.AddRigidbody(newObj.GetComponent<Rigidbody>(), $"ExampleObject{i}".GetHashCode());
+    Rigidbody rb = newObj.GetComponent<Rigidbody>();
+    rb.RegisterRigidbody($"ExampleObject{i}".GetHashCode());
 }
 ```
-See the documentation for [NetRigidbodyManager class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netrigidbodymanager).
+See the documentation for [NetRigidbodyManager class](https://github.com/maceeikodev/WreckMP_Ref/wiki/netrigidbodymanager).
 
 ## Changing owner of a rigidbody
 Each registered rigidbody has its owner. The owner is evaluating the rigidbody's physics, and when the rigidbody moves, he sends an update to all other players. By default every rigidbody's owner is the host of the session, but sometimes you might need to let one of the clients to move the rigidbody, and that's where changing the owner to the local player comes in handy. 
 
-**KEEP ON MIND:** It is recommended that all rigidbodies remain owned by the host, so before you decide to change the ownership, try to look for an alternative solution to avoid changing ownership, or at least try to keep the time while client is owning a rigidbody minimal.
+**KEEP ON MIND:** It is recommended that all rigidbodies remain owned by the host to minimize desync, so before you decide to change the ownership, try to look for an alternative solution to avoid changing ownership, or at least try to keep the time while client is owning a rigidbody minimal.
 ```cs
 Rigidbody rb;
 
 void ClaimOwnership()
 {
-    NetRigidbodyManager.RequestOwnership(rb);
+    rb.RequestOwnership();
 }
 ```
-See the documentation for [NetRigidbodyManager class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netrigidbodymanager).
+See the documentation for [NetRigidbodyManager class](https://github.com/maceeikodev/WreckMP_Ref/wiki/netrigidbodymanager).
 
-# Example
+# New API example
+This example shows how to create a simple script that spawns a synced grabbable cube when F9 is pressed:
+```cs
+using UnityEngine;
+using MSCLoader;
+using WreckAPI;
+
+public class CubeSpawner : MonoBehaviour
+{
+    Vector3 spawnpoint;
+    int cubeCount = 0;
+    
+    GameEvent spawnCubeEvent;
+
+    void Start()
+    {
+        spawnCubeEvent = new GameEvent($"SpawnCube", SpawnCubeCallback);
+        if (WreckMPGlobals.IsHost) WreckMPGlobals.OnMemberReady(InitialSync);
+    }
+
+    void InitialSync(ulong connectedPlayer)
+    {
+        // No need to send initial sync if there are no cubes created
+        if (cubeCount > 0) SendEvent(cubeCount, connectedPlayer);
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F9))
+        {
+            SpawnCube();
+            SendEvent();
+        }
+    }
+
+    void SpawnCube()
+    {
+        GameObject cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        int cubeID = cubeCount++;
+        cube.name = $"Grabbable cube {cubeID}(xxxxx)";
+        cube.transform.position = spawnpoint;
+        Rigidbody rb = cube.AddComponent<Rigidbody>();
+        cube.MakePickable();
+        rb.RegisterRigidbody(cube.name.GetHashCode());
+    }
+
+    // Tip: Setting the Steam ID of the event target to 0 will work the same as omitting it; The event will be sent to everyone
+    void SendEvent(int cubeCount = 1, ulong target = 0)
+    {
+        using var writer = spawnCubeEvent.Writer();
+        writer.Write(cubeCount); // Useful for initial sync
+        writer.Send(target);
+    }
+
+    void SpawnCubeCallback(GameEventReader packet)
+    {
+        int amount = packet.ReadInt32();
+        for (int i = 0; i < amount; i++)
+        {
+            SpawnCube();
+        }
+    }
+}
+```
+
+# Legacy API example (not recommended)
 This example shows how to create a simple script that spawns a synced grabbable cube when F9 is pressed:
 ```cs
 using UnityEngine;
