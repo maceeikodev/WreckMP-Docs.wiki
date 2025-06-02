@@ -9,11 +9,38 @@ GameObject sleepTrigger; // The pivot of your sleep trigger
 bool makeCollider = false; // Set this to true if you haven't created a trigger collider on the sleep pivot in the prefab
 Vector3 sleepingPosition, sleepingRotation; // Transform of the sleeping pose
 
-NetSleepingManager.CreateSleepTrigger(makeCollider, item, sleepTrigger, sleepingPosition, sleepingRotation);
+WreckMPUtils.CreateSleepTrigger(makeCollider, item, sleepTrigger, sleepingPosition, sleepingRotation);
 ```
 See the documentation for [NetSleepingManager class](https://github.com/maceeikodev/WreckMP-Docs/wiki/API-Documentation#netsleepingmanager).
 
-# Example
+# New API example
+This example shows how to create a sleep trigger on the bus stop and on a pickable bed:
+```cs
+using WreckAPI;
+
+Vector3 sleepPosBus, sleepRotBus, sleepPosBed, sleepRotBed;
+
+void CreateSleepTrigger_BusStop()
+{
+    GameObject busStop = GameObject.Find("PLACEHOLDER");
+    // Vanilla bus stop doesn't have a sleep trigger
+    Transform sleepTrigger = new GameObject("Bus stop sleep trigger").transform;
+    sleepTrigger.SetParent(busStop.transform);
+    sleepTrigger.localPosition = new Vector3(/* PLACEHOLDER */);
+    // Newly created object has no collider, so make collider is set to true
+    WreckMPUtils.CreateSleepTrigger(true, null, sleepTrigger.gameObject, sleepPosBus, sleepRotBus);
+}
+
+void CreateSleepTrigger_PickableBed(GameObject bed)
+{
+    bed.MakePickable();
+    GameObject sleepTrigger = bed.transform.Find("SleepTrigger").gameObject;
+    // Sleep trigger is prepared with collider in the prefab, so make collider is set to false
+    WreckMPUtils.CreateSleepTrigger(false, bed, sleepTrigger, sleepPosBed, sleepRotBed);
+}
+```
+
+# Legacy API example (Not recommended)
 This example shows how to create a sleep trigger on the bus stop and on a pickable bed:
 ```cs
 Vector3 sleepPosBus, sleepRotBus, sleepPosBed, sleepRotBed;
@@ -26,7 +53,7 @@ void CreateSleepTrigger_BusStop()
     sleepTrigger.SetParent(busStop.transform);
     sleepTrigger.localPosition = new Vector3(/* PLACEHOLDER */);
     // Newly created object has no collider, so make collider is set to true
-    NetSleepingManager.CreateSleepTrigger(true, null, sleepTrigger.gameObject, sleepPosBus, sleepRotBus);
+    WreckMP.NetSleepingManager.CreateSleepTrigger(true, null, sleepTrigger.gameObject, sleepPosBus, sleepRotBus);
 }
 
 void CreateSleepTrigger_PickableBed(GameObject bed)
@@ -34,6 +61,6 @@ void CreateSleepTrigger_PickableBed(GameObject bed)
     bed.MakePickable();
     GameObject sleepTrigger = bed.transform.Find("SleepTrigger").gameObject;
     // Sleep trigger is prepared with collider in the prefab, so make collider is set to false
-    NetSleepingManager.CreateSleepTrigger(false, bed, sleepTrigger, sleepPosBed, sleepRotBed);
+    WreckMP.NetSleepingManager.CreateSleepTrigger(false, bed, sleepTrigger, sleepPosBed, sleepRotBed);
 }
 ```
