@@ -12,6 +12,14 @@ But now arises the question, how does one do that? Imagine a simple scenario, wi
 What you've just read was a simple example of what is a sync good for. In case you're still confused about when is a sync needed, remember this: **Unpredictable changes in the environment are the only thing that has to be synced through network events.** So now that you've got a basic understanding about syncing and network events, let's take a look on how to do this in WreckMP.
 
 # Implementation
+Thanks to the new API, you can "create" game events in singleplayer too. It won't be very useful, as sending them won't do anything and the callback will never be called, but you don't have to worry whether WreckMP is loaded when creating and sending the event, that is all taken care of by the new API.
+If you want to check whether WreckMP is loaded regardless, you can do so like this:
+```cs
+using WreckAPI;
+
+bool wreckMPLoaded = WreckMPGlobals.IsMultiplayerSession;
+```
+
 ## Creating a game event
 
 Network events in WreckMP are handled with [GameEvent](https://github.com/maceeikodev/WreckMP_Ref/wiki/gameevent). Simply create an instance of [GameEvent](https://github.com/maceeikodev/WreckMP_Ref/wiki/gameevent) and your new event is ready to be sent and received. It is recommended to construct all game events you will need at the game load, to minimize problems.
