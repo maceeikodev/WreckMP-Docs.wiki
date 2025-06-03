@@ -139,7 +139,51 @@ public class SyncedVector2 : SyncedProperty<Vector2>
 Implementation of [SyncedVector2](https://github.com/maceeikodev/WreckMP_Ref/wiki/SyncedVector2)
 
 # New API example
-TO DO - AC temp slider
+```cs
+using UnityEngine;
+using WreckAPI;
+
+public class ACTemperatureSlider : MonoBehaviour
+{
+    AudioSource sound;
+
+    readonly Vector3 minKnobPosition = Vector3.zero, maxKnobPosition = Vector3.right * 4f;
+    const float minTemp = 18f, maxTemp = 24f;
+
+    SyncedFloat temp;
+
+    void Awake()
+    {
+        temp = new SyncedFloat(“ACTemperature”, true);
+        temp.UpdateCooldown = 0.25f;
+        temp.ReceivedUpdate += UpdateKnob;
+    }
+
+    void Start()
+    {
+        sound = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        bool canInteract = /* some raycast logic */;
+        if (!canInteract) return;
+
+        float scrollInput;
+
+        temp.Value = Mathf.Clamp(temp.Value + scrollInput, minTemp, maxTemp);
+        UpdateKnob();
+    }
+
+    void UpdateKnob() 
+    {
+        float t = (temp.Value - minTemp) / (maxTemp - minTemp);
+        transform.localPosition = Vector3.Lerp(minKnobPosition, maxKnobPosition, t);
+        
+        sound.Play();
+    }
+}
+```
 
 # Legacy API example (not recommended)
 This feature is not available in the legacy API.
