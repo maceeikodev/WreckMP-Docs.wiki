@@ -169,9 +169,7 @@ public class ACTemperatureSlider : MonoBehaviour
         bool canInteract = /* some raycast logic */;
         if (!canInteract) return;
 
-        float scrollInput;
-
-        temp.Value = Mathf.Clamp(temp.Value + scrollInput, minTemp, maxTemp);
+        temp.Value = Mathf.Clamp(temp.Value + Input.mouseScrollDelta.y, minTemp, maxTemp);
         UpdateKnob();
     }
 
